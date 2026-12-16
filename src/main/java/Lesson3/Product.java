@@ -1,0 +1,36 @@
+package Lesson3;
+
+public class Product {
+    private String name;
+    private String productionDate;
+    private String manufacturer;
+    private String countryOfOrigin;
+    private double price;
+    private boolean isBooking;
+
+    public Product (String name, String productionDate, String manufacturer, String countryOfOrigin,
+                    double price, boolean isBooking) {
+        this.name = name;
+        this.productionDate = productionDate;
+        this.manufacturer = manufacturer;
+        this.countryOfOrigin = countryOfOrigin;
+        this.price = price;
+        this.isBooking = isBooking;
+    }
+
+    public void printInfo () {
+        System.out.println("Название: " + name);
+        System.out.println("Дата производства: " + productionDate);
+        System.out.println("Производитель: " + manufacturer);
+        System.out.println("Страна происхождения: " + countryOfOrigin);
+        System.out.println("Цена: " + price);
+        System.out.println("Состояние бронирования покупателем: " + isBooking);
+    }
+
+    public static void main(String[] args) {
+        Product product = new Product("Зубная паста", "14.12.2026", "SPLAT Global",
+                "Россия", 523.12, false);
+        product.printInfo();
+    }
+
+}
