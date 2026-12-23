@@ -14,7 +14,6 @@ public class TriangleCalculationTest {
         mathCalculation = new MathCalculation();
     }
 
-
     @DisplayName("Площадь треугольника при основании и/или высоте равными нулю")
     @ParameterizedTest
     @CsvSource({
@@ -23,11 +22,9 @@ public class TriangleCalculationTest {
             "0 , 0"
     })
     public void testSquareOfTriangleHighSide0(double side, double high) {
-
         assertThrows(IllegalArgumentException.class, () -> {
             mathCalculation.squareOfTriangle(side, high);
         });
-
     }
 
     @DisplayName("Площадь треугольника при положительных значениях основании и высоты")

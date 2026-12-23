@@ -9,7 +9,7 @@ public class SubstractionCalculationTest {
     private MathCalculation mathCalculation;
 
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         mathCalculation = new MathCalculation();
     }
 
@@ -66,7 +66,7 @@ public class SubstractionCalculationTest {
         assertEquals(expectedResult, actualResult, "Вычитание чисел вычислено неверно");
     }
 
-    @DisplayName("Сумма граничных значений int")
+    @DisplayName("Вычитание граничных значений int")
     @ParameterizedTest
     @CsvSource({
             "2147483647, 0, 2147483647",

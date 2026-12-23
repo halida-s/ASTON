@@ -9,7 +9,7 @@ public class CompareCalculationTest {
     private MathCalculation mathCalculation;
 
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         mathCalculation = new MathCalculation();
     }
 
@@ -24,7 +24,6 @@ public class CompareCalculationTest {
     public void testComparePositiveNumbers(int x, int y, int expectedResult) {
         int actualResult = mathCalculation.compare(x, y);
         assertEquals(expectedResult, actualResult, "Сравнение чисел выполнено неверно");
-
     }
 
     @DisplayName("Сравнение отрицательных чисел")
@@ -38,7 +37,6 @@ public class CompareCalculationTest {
     public void testCompareNegativeNumbers(int x, int y, int expectedResult) {
         int actualResult = mathCalculation.compare(x, y);
         assertEquals(expectedResult, actualResult, "Сравнение чисел выполнено неверно");
-
     }
 
     @DisplayName("Сравнение позитивных и негативных чисел")
@@ -52,7 +50,6 @@ public class CompareCalculationTest {
     public void testComparePositiveNegativeNumbers(int x, int y, int expectedResult) {
         int actualResult = mathCalculation.compare(x, y);
         assertEquals(expectedResult, actualResult, "Сравнение чисел выполнено неверно");
-
     }
 
     @DisplayName("Сравнение чисел c нулём")
@@ -66,7 +63,6 @@ public class CompareCalculationTest {
     public void testCompareNumbers0(int x, int y, int expectedResult) {
         int actualResult = mathCalculation.compare(x, y);
         assertEquals(expectedResult, actualResult, "Сравнение чисел выполнено неверно");
-
     }
 
     @DisplayName("Сравнение одинаковых чисел")
@@ -81,6 +77,21 @@ public class CompareCalculationTest {
         int actualResult = mathCalculation.compare(x, y);
         assertEquals(expectedResult, actualResult,
                 "Сравнение одинаковых чисел выполнено неверно");
+    }
+
+    @DisplayName("Сравнение граничных значений int")
+    @ParameterizedTest
+    @CsvSource({
+            "2147483646, 2147483647, 2147483647",
+            "-2147483648, -2147483647, -2147483647",
+            "-2147483647, -2147483648, -2147483647",
+            "2147483647, -2147483648, 2147483647",
+            "-2147483648, 2147483647, 2147483647"
+    })
+    public void testCompareBoundaryNumbers(int x, int y, int expectedResult) {
+        int actualResult = mathCalculation.compare(x, y);
+        assertEquals(expectedResult, actualResult,
+                "Сравнение граничных значений выполнено неверно");
     }
 
 }

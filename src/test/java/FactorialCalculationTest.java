@@ -13,7 +13,7 @@ public class FactorialCalculationTest {
     private MathCalculation mathCalculation;
 
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         mathCalculation = new MathCalculation();
     }
 
@@ -28,10 +28,8 @@ public class FactorialCalculationTest {
             "20 , 2432902008176640000"
     })
     public void testFactorialOfNumber(int number, long expectedResult) {
-
         long actualResult = mathCalculation.factorialOfNumber(number);
         assertEquals(expectedResult, actualResult, "Неверно вычислен факториал числа " + number);
-
     }
 
     @DisplayName("Факториал нуля")
@@ -41,7 +39,6 @@ public class FactorialCalculationTest {
         long actualResult = mathCalculation.factorialOfNumber(0);
         assertEquals(expectedResult, actualResult, "Неверно вычислен факториал числа 0");
     }
-
 
     @DisplayName("Факториал негативного числа")
     @ParameterizedTest

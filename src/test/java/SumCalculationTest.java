@@ -9,7 +9,7 @@ public class SumCalculationTest {
     private MathCalculation mathCalculation;
 
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         mathCalculation = new MathCalculation();
     }
 
